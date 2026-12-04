@@ -1,0 +1,6 @@
+{
+  "name": "Summit — AI Career OS",
+  "description": "From career confusion to career clarity. An AI-powered career operating system tailored for Indian students and early-career professionals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

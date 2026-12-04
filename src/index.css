@@ -1,0 +1,345 @@
+@import 'tailwindcss';
+
+/*
+ * Summit v2 theme — quiet, editorial, dark with a gold accent (light mode below).
+ * Tailwind v4 exposes every palette colour as a CSS variable, so the whole app is re-skinned
+ * here: the slate scale is inverted for a dark surface, "sky" becomes the gold accent, and the
+ * status colours get dark-friendly tints. All text pairs keep WCAG AA contrast.
+ */
+@theme {
+  --font-display: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-white: #16181c;
+  --color-black: #0b0c0e;
+
+  --color-slate-50: #121418;
+  --color-slate-100: #1c1f24;
+  --color-slate-200: #2a2e35;
+  --color-slate-300: #3a3f47;
+  --color-slate-400: #868c95;
+  --color-slate-500: #a3a8b0;
+  --color-slate-600: #b8bcc3;
+  --color-slate-700: #cfd2d7;
+  --color-slate-800: #e2e4e8;
+  --color-slate-900: #f3efe6;
+
+  --color-sky-50: #211c13;
+  --color-sky-100: #2b2417;
+  --color-sky-200: #4a3d22;
+  --color-sky-300: #6b5730;
+  --color-sky-400: #b8954f;
+  --color-sky-500: #c9a45c;
+  --color-sky-600: #d4af6a;
+  --color-sky-700: #ddbd7e;
+  --color-sky-800: #e8cc95;
+  --color-sky-900: #f1dcb1;
+
+  --color-emerald-50: #0f1f18;
+  --color-emerald-200: #1f4a37;
+  --color-emerald-600: #5cc595;
+  --color-emerald-700: #6fd0a3;
+  --color-emerald-800: #8adcb6;
+
+  --color-amber-50: #241c0e;
+  --color-amber-200: #4d3a17;
+  --color-amber-600: #e3a84d;
+  --color-amber-700: #eab564;
+  --color-amber-800: #f0c47c;
+  --color-amber-900: #f6d59c;
+
+  --color-rose-50: #26141a;
+  --color-rose-200: #52262f;
+  --color-rose-400: #e06a7d;
+  --color-rose-500: #e5677c;
+  --color-rose-600: #ee7c8f;
+  --color-rose-700: #f2909f;
+  --color-rose-800: #f6a8b4;
+  --color-rose-900: #f9c1ca;
+}
+
+/* Surface + hero colours that the palette remap does not cover (dark = default). */
+:root {
+  --surface: #0e0f11;
+  --hairline: rgb(255 255 255 / 0.035);
+  --ridge-sky-0: #0e0f11;
+  --ridge-sky-1: #1a1712;
+  --ridge-sky-2: #2a2216;
+  --ridge-sun: #d9b56a;
+  --ridge-fill-1: #0e0e0d;
+  --ridge-fill-2: #121110;
+  --ridge-fill-3: #17150f;
+  --ridge-fill-4: #1d1a14;
+  --ridge-line-1: #5e4f31;
+  --ridge-line-2: #8a713f;
+  --ridge-line-3: #b8954f;
+  --ridge-line-4: #d9b56a;
+}
+
+/*
+ * Light mode: warm ivory paper with deep-gold ink. Same variable names, so every component
+ * switches without changes. Text pairs keep WCAG AA contrast on white and ivory.
+ */
+:root[data-theme='light'] {
+  --surface: #f7f4ee;
+  --hairline: rgb(0 0 0 / 0.045);
+
+  --color-white: #ffffff;
+  --color-black: #0b0c0e;
+
+  --color-slate-50: #f6f4ef;
+  --color-slate-100: #eeebe4;
+  --color-slate-200: #e0dcd3;
+  --color-slate-300: #c9c4ba;
+  --color-slate-400: #8f8a80;
+  --color-slate-500: #6b665d;
+  --color-slate-600: #57524a;
+  --color-slate-700: #403c36;
+  --color-slate-800: #2a2722;
+  --color-slate-900: #16140f;
+
+  --color-sky-50: #faf5ea;
+  --color-sky-100: #f3ead6;
+  --color-sky-200: #e6d5b0;
+  --color-sky-300: #d4bb85;
+  --color-sky-400: #b8954f;
+  --color-sky-500: #9c7a36;
+  --color-sky-600: #8a6a2c;
+  --color-sky-700: #745823;
+  --color-sky-800: #5e4719;
+  --color-sky-900: #47360f;
+
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+
+  --color-amber-50: #fffbeb;
+  --color-amber-200: #fde68a;
+  --color-amber-600: #b45309;
+  --color-amber-700: #a16207;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+
+  --color-rose-50: #fff1f2;
+  --color-rose-200: #fecdd3;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #e11d48;
+  --color-rose-600: #be123c;
+  --color-rose-700: #9f1239;
+  --color-rose-800: #881337;
+  --color-rose-900: #6b0f2a;
+
+  --ridge-sky-0: #f7f4ee;
+  --ridge-sky-1: #f0e8d8;
+  --ridge-sky-2: #e8dbbf;
+  --ridge-sun: #b8954f;
+  --ridge-fill-1: #f4eee3;
+  --ridge-fill-2: #efe6d6;
+  --ridge-fill-3: #eadfca;
+  --ridge-fill-4: #e4d6bc;
+  --ridge-line-1: #c9b07a;
+  --ridge-line-2: #a8874a;
+  --ridge-line-3: #8f6f33;
+  --ridge-line-4: #745823;
+}
+
+.header-surface {
+  background-color: color-mix(in srgb, var(--surface) 85%, transparent);
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--surface);
+    color: var(--color-slate-900);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Ruled four-column grid, Corvane style: hairlines behind everything. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image: linear-gradient(to right, var(--hairline) 1px, transparent 1px);
+    background-size: 25% 100%;
+  }
+
+  #root {
+    position: relative;
+    z-index: 1;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+    line-height: 1.05;
+  }
+
+  h2 {
+    font-size: 1.6rem;
+    line-height: 1.15;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-sky-500);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: inherit;
+  }
+
+  ::placeholder {
+    color: var(--color-slate-400);
+  }
+
+  ::selection {
+    background: var(--color-sky-300);
+    color: var(--color-slate-900);
+  }
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hero window of live ridgelines that opens to full bleed as the page scrolls. */
+.ridge-window {
+  position: relative;
+  height: min(52vh, 520px);
+  overflow: hidden;
+  border-top: 1px solid var(--color-slate-200);
+  border-bottom: 1px solid var(--color-slate-200);
+  clip-path: inset(0 10% round 28px);
+}
+
+.ridge-caption {
+  position: absolute;
+  left: 2rem;
+  bottom: 1.5rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--color-sky-800);
+}
+
+.ridge-layer {
+  animation: ridge-drift 38s ease-in-out infinite alternate;
+}
+.ridge-layer-2 {
+  animation-duration: 30s;
+}
+.ridge-layer-3 {
+  animation-duration: 24s;
+}
+.ridge-layer-4 {
+  animation-duration: 19s;
+}
+
+@keyframes ridge-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-2.5%);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .ridge-window {
+    animation: ridge-open linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
+}
+
+@keyframes ridge-open {
+  from {
+    clip-path: inset(0 10% round 28px);
+  }
+  to {
+    clip-path: inset(0 0 round 0);
+  }
+}
+
+@media print {
+  :root {
+    --color-white: #ffffff;
+    --color-slate-50: #f8fafc;
+    --color-slate-100: #f1f5f9;
+    --color-slate-200: #e2e8f0;
+    --color-slate-300: #cbd5e1;
+    --color-slate-400: #94a3b8;
+    --color-slate-500: #64748b;
+    --color-slate-600: #475569;
+    --color-slate-700: #334155;
+    --color-slate-800: #1e293b;
+    --color-slate-900: #0f172a;
+    --color-sky-700: #8a6a2c;
+  }
+
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  body::before,
+  .ridge-hero {
+    display: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ridge-window {
+    animation: none !important;
+    clip-path: none;
+  }
+}
